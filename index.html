@@ -1,0 +1,658 @@
+<!doctype html>
+<!-- 이곳은 기본 설정 파트임  문자 인코딩 같은거 함-->
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- 이건 브라우저 상단 탭에 나오는 거고 사이트에 표시되는 건 다름 -->
+  <title>말결 · 경상남도 방언 사전</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: #faf8f3;
+      color: #25272c;
+      font: 16px/1.6 system-ui, 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif;
+      letter-spacing: -.04em;
+      color-scheme: light
+    }
+
+    header,
+    nav,
+    article,
+    aside section,
+    footer {
+      border-bottom: 1px solid #e3ddd3
+    }
+
+    .wrap {
+      width: min(1060px, 92%);
+      margin: auto
+    }
+
+    header .wrap {
+      display: flex;
+      align-items: center;
+      gap: 65px;
+      padding: 38px 0 30px
+    }
+
+    h1 {
+      font-size: 21px;
+      white-space: nowrap;
+      margin: 0;
+      font-weight: 500
+    }
+
+    b {
+      color: #255b9f
+    }
+
+    h1 b {
+      font-size: 32px;
+      letter-spacing: -.09em;
+      margin-right: 12px
+    }
+
+    form {
+      display: flex;
+      border: 2px solid #316cc1;
+      border-radius: 8px;
+      width: min(590px, 100%);
+      background: #fffdf9
+    }
+
+    input,
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0
+    }
+
+    button {
+      cursor: pointer;
+      padding: 0
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: 13px 18px;
+      font-size: 18px;
+      outline: none
+    }
+
+    form:focus-within {
+      box-shadow: 0 0 0 3px #316cc125
+    }
+
+    form button {
+      width: 62px;
+      color: #255b9f;
+      display: grid;
+      place-items: center
+    }
+
+    nav {
+      display: flex;
+      gap: 36px
+    }
+
+    nav button {
+      color: #565d66;
+      padding: 15px 0;
+      border-bottom: 3px solid transparent
+    }
+
+    button:hover,
+    button[aria-pressed=true] {
+      color: #1c5297;
+      border-color: #316cc1
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 70px;
+      padding: 38px 0 70px
+    }
+
+    h2 {
+      font-size: 19px;
+      margin: 0 0 16px
+    }
+
+    small,
+    footer,
+    p,
+    summary {
+      color: #5b6067;
+      font-size: 14px
+    }
+
+    h2 small {
+      margin-left: 9px;
+      font-weight: 400
+    }
+
+    article {
+      padding: 22px 0
+    }
+
+    article:first-child {
+      border-top: 1px solid #e3ddd3
+    }
+
+    h3 {
+      margin: 0 0 7px;
+      font-size: 24px
+    }
+
+    h3 small {
+      margin-left: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #f0ebe3;
+      padding: 4px 8px;
+      border-radius: 4px
+    }
+
+    p {
+      margin: 8px 0 0
+    }
+
+    article span {
+      font-size: 13px;
+      color: #5b6067;
+      margin-right: 12px
+    }
+
+    aside section {
+      padding: 0 0 26px;
+      margin-bottom: 26px
+    }
+
+    aside button {
+      display: block;
+      text-align: left;
+      width: 100%;
+      padding: 7px 0
+    }
+
+    aside button b {
+      display: inline-block;
+      width: 30px;
+      font-size: 13px
+    }
+
+    aside button small {
+      float: right
+    }
+
+    summary {
+      cursor: pointer
+    }
+
+    footer {
+      border-top: 1px solid #e3ddd3;
+      padding: 24px 0
+    }
+
+    #reset {
+      color: #255b9f;
+      margin: 18px 0
+    }
+
+    @media(max-width:800px) {
+      header .wrap {
+        display: grid;
+        gap: 15px;
+        padding: 18px 0 10px
+      }
+
+      form {
+        width: 100%
+      }
+
+      nav {
+        justify-content: space-between;
+        gap: 0
+      }
+
+      main {
+        display: block;
+        padding: 25px 0
+      }
+
+      aside {
+        margin-top: 35px
+      }
+
+      h1 b {
+        font-size: 27px
+      }
+
+      h1 {
+        font-size: 18px
+      }
+    }
+
+    nav {
+      align-items: center;
+      margin-bottom: 12px
+    }
+
+    nav strong {
+      font-size: 14px;
+      color: #565d66
+    }
+
+    h3 button {
+      vertical-align: middle;
+      color: #255b9f;
+      margin-left: 12px;
+      width: 36px;
+      height: 36px;
+      background: #eef1f5;
+      border-radius: 50%
+    }
+
+    svg {
+      vertical-align: middle
+    }
+
+    #status {
+      overflow-wrap: anywhere
+    }
+
+    #recent button {
+      overflow-wrap: anywhere
+    }
+
+    @media(max-width:460px) {
+      h1 {
+        font-size: 16px
+      }
+
+      nav button {
+        font-size: 14px
+      }
+    }
+
+    .age-buttons {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    h3 .age-buttons button {
+      width: auto;
+      height: 28px;
+      min-height: 28px;
+      padding: 0 6px;
+      margin: 0;
+      border-radius: 5px;
+      font-size: 12px;
+      color: #4c5057;
+      background: #efede8;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .age-buttons svg {
+      width: 13px;
+      height: 13px;
+      flex: none;
+    }
+
+    article h3 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    main[hidden] {
+      display: none;
+    }
+
+    body.is-home>header {
+      border-bottom: 0;
+    }
+
+    body.is-home>header .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(max(64px, calc(33vh - 24px)), max-content) auto;
+      align-items: start;
+      justify-items: center;
+      gap: 0;
+      padding-top: 24px;
+    }
+
+    body.is-home>header h1 {
+      justify-self: start;
+    }
+
+    form[role="search"] {
+      position: relative;
+    }
+
+    #suggestions {
+      position: absolute;
+      inset: calc(100% + 6px) -2px auto;
+      z-index: 2;
+      padding: 6px 0;
+      border: 1px solid #e3ddd3;
+      border-radius: 8px;
+      background: #fffdf9;
+      box-shadow: 0 4px 12px #30271912;
+    }
+
+    #suggestions small {
+      display: block;
+      padding: 4px 14px;
+    }
+
+    #suggestions ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #suggestions button {
+      display: block;
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 14px;
+      text-align: left;
+      color: inherit;
+    }
+
+    #suggestions button:hover,
+    #suggestions button:focus-visible {
+      background: #f2eee7;
+    }
+
+    .home-note {
+      display: none;
+    }
+
+    body.is-home .home-note {
+      display: block;
+      position: fixed;
+      bottom: 16px;
+      left: 0;
+      right: 0;
+      margin: 0;
+      padding: 0 12px;
+      font-size: 12px;
+      color: #5b6067;
+      text-align: center;
+    }
+
+    #related {
+      margin-top: 28px;
+    }
+
+    #related h2 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    #related ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #related button {
+      padding: 7px 14px;
+      border: 1px solid #e3ddd3;
+      border-radius: 999px;
+      background: #fffdf9;
+      color: #255b9f;
+    }
+
+    #related button:hover {
+      background: #f2eee7;
+    }
+  </style>
+</head>
+
+<body class="is-home">
+  <header>
+    <div class="wrap">
+      <h1><b>말결</b>경상남도 방언 사전</h1>
+      <form role="search">
+        <input type="search" id="q" placeholder="단어를 입력하세요" aria-label="방언 또는 표준어" autocomplete="off"
+          aria-controls="suggestions">
+        <button type="submit" aria-label="검색">
+          <svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M19 19L26 26" />
+          </svg>
+        </button>
+        <div id="suggestions" hidden>
+          <small>연관 검색어</small>
+          <ul id="suggestion-list"></ul>
+        </div>
+      </form>
+      <p class="home-note">2026 자율주제탐구 ∣ 전혜인, 안현서, 심지호, 김수빈</p>
+    </div>
+  </header>
+  <div class="wrap" id="search-status" hidden>
+    <small id="status" role="status"></small>
+  </div>
+  <main class="wrap" hidden>
+    <section>
+      <h2 aria-live="polite" id="title">
+      </h2>
+      <div id="list">
+      </div>
+      <div id="related" hidden>
+        <h2>연관 검색어</h2>
+        <ul id="related-list"></ul>
+      </div>
+      <button id="reset">검색어 지우기</button>
+    </section>
+  </main>
+  <footer hidden>
+    <div class="wrap">
+      말결 · 경상남도 방언 사전　 2026 자율주제탐구 | 전혜인, 심지호, 안현서, 김수빈
+    </div>
+  </footer>
+  <script>
+    //이거 단어 추가하는 곳임
+    // 각 줄의 세 번째 칸에 예문을 입력합니다.
+    const words = [
+      ['쌀', '쌀', ''],
+      ['살', '살', ''],
+      ['의논', '의논', ''],
+      ['밥 먹었니', '밥 뭇나', ''],
+      ['뭐 먹었니', '뭐 뭇노', ''],
+      ['사과', '사과', '']
+    ];
+    const ages = [10, 20, 30, 40, 50];
+    const $ = selector => document.querySelector(selector);
+    const q = $('#q');
+    const status = $('#status');
+    let player;
+
+    function playWord(word, age) {
+      if (player) player.pause();
+      const path = `audio/${encodeURIComponent(word)}/${age}.mp3`;
+      const audio = new Audio(path);
+      player = audio;
+      const label = `${word} · ${age}대`;
+      const show = message => {
+        if (player === audio) status.textContent = message;
+      };
+      show(`${label} 불러오는 중`);
+      audio.onplaying = () => show(`${label} 재생 중`);
+      audio.onended = () => show(`${label} 재생 완료`);
+      audio.play().catch(() => show(`녹음을 재생할 수 없습니다. 파일 확인: audio/${word}/${age}.mp3`));
+    }
+    function showRelated(matches) {
+      const used = new Set(matches.map(row => row[0]));
+      const pool = [...new Set(words.map(row => row[0]))].filter(w => !used.has(w));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const picks = pool.slice(0, 3);
+      const ul = $('#related-list');
+      ul.replaceChildren();
+      for (const word of picks) {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = word;
+        btn.onclick = () => {q.value = word; submitSearch();};
+        li.append(btn);
+        ul.append(li);
+      }
+      $('#related').hidden = !picks.length;
+    }
+    function render(term) {
+      document.body.classList.toggle('is-home', !term);
+      $('main').hidden = !term;
+      $('footer').hidden = !term;
+      $('#search-status').hidden = !term;
+      if (!term) {
+        $('#list').replaceChildren();
+        $('#title').textContent = '';
+        if (player) player.pause();
+        player = null;
+        status.textContent = '';
+        return;
+      }
+      const matches = words.filter(row => row.slice(0, 2).some(text => text.includes(term)));
+      $('#title').textContent = `‘${term}’ 검색 결과 · ${matches.length}건`;
+      const list = $('#list');
+      list.replaceChildren();
+      for (const [word, dialect, example] of matches) {
+        const article = document.createElement('article');
+        const heading = document.createElement('h3');
+        const name = document.createElement('b');
+        name.textContent = word;
+        const buttons = document.createElement('div');
+        buttons.className = 'age-buttons';
+        for (const age of ages) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 9a4 4 0 0 1 0 6 M19 6a8 8 0 0 1 0 12"/></svg>';
+          button.append(`${age}대`);
+          button.setAttribute('aria-label', `${word} ${age}대 발음 듣기`);
+          button.onclick = () => playWord(word, age);
+          buttons.append(button);
+        }
+        heading.append(name, buttons);
+        article.append(heading);
+        if (dialect !== word) {
+          const pronunciation = document.createElement('p');
+          pronunciation.textContent = `방언: ${dialect}`;
+          article.append(pronunciation);
+        }
+        const exampleLine = document.createElement('p');
+        exampleLine.textContent = `예문　${example || ''}`;
+        article.append(exampleLine);
+        list.append(article);
+      }
+      if (!matches.length) list.textContent = '일치하는 어휘가 없습니다.';
+      showRelated(matches);
+    }
+
+    const suggestions = $('#suggestions');
+    const suggestionList = $('#suggestion-list');
+
+    const initials = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+
+    function toInitials(text) {
+      return text.normalize('NFC').replace(/\s+/g, '').replace(/[가-힣ᄀ-ᄒ]/g, char => {
+        const code = char.charCodeAt(0);
+        return code >= 0xac00
+          ? initials[Math.floor((code - 0xac00) / 588)]
+          : initials[code - 0x1100];
+      });
+    }
+
+    const suggestionIndex = words.map(([word, dialect]) => {
+      const labels = [word, dialect];
+      return {word, labels, initialKeys: labels.map(toInitials)};
+    });
+
+    function updateSuggestions(value = q.value) {
+      if (!$('main').hidden) render('');
+      const term = value.trim().normalize('NFC');
+      const initialQuery = term.replace(/\s+/g, '').replace(/[ᄀ-ᄒ]/g, toInitials);
+      const isInitialQuery = initialQuery.length > 0 &&
+        Array.from(initialQuery).every(char => initials.includes(char));
+      suggestionList.replaceChildren();
+      const candidates = term ? suggestionIndex
+        .filter(({labels, initialKeys}) => labels.some(text => text.normalize('NFC').includes(term)) ||
+          (isInitialQuery && initialKeys.some(key => key.includes(initialQuery))))
+        .map(({word}) => word) : [];
+      for (const word of [...new Set(candidates)].slice(0, 5)) {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = word;
+        button.onclick = () => {
+          q.value = word;
+          submitSearch();
+          q.focus();
+        };
+        item.append(button);
+        suggestionList.append(item);
+      }
+      suggestions.hidden = !suggestionList.children.length;
+    }
+
+    function submitSearch() {
+      suggestions.hidden = true;
+      render(q.value.trim());
+    }
+
+    $('form').onsubmit = event => {event.preventDefault(); submitSearch();};
+    // 한글이 완성되기 전에도 조합 중인 글자로 추천 목록을 갱신합니다.
+    let composition = null;
+    q.addEventListener('compositionstart', () => {
+      const start = q.selectionStart ?? q.value.length;
+      const end = q.selectionEnd ?? start;
+      composition = {before: q.value.slice(0, start), after: q.value.slice(end)};
+    });
+    q.addEventListener('compositionupdate', event => {
+      if (composition) {
+        updateSuggestions(composition.before + event.data + composition.after);
+      }
+    });
+    q.addEventListener('input', event => {
+      if (!event.isComposing || !composition) updateSuggestions();
+    });
+    q.addEventListener('compositionend', () => {
+      composition = null;
+      updateSuggestions();
+    });
+    q.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !suggestions.hidden && !event.isComposing) {
+        event.preventDefault();
+        suggestions.hidden = true;
+      }
+    });
+    $('#reset').onclick = () => {q.value = ''; updateSuggestions(); q.focus();};
+    render('');
+  </script>
+</body>
+
+</html>
