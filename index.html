@@ -424,19 +424,44 @@
       color: #255b9f;
     }
 
-#related { margin-top: 18px; margin-bottom: 8px; }
-#related small { display: block; margin-bottom: 8px; }
-#related ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-#related button {
-  padding: 7px 14px;
-  border: 1px solid #e3ddd3;
-  border-radius: 999px;
-  background: #fffdf9;
-  color: #255b9f;
-}
-#related button:hover { background: #f2eee7; }
-body.is-home #related { text-align: center; }
-body.is-home #related ul { justify-content: center; }
+    #related {
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+
+    #related small {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    #related ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #related button {
+      padding: 7px 14px;
+      border: 1px solid #e3ddd3;
+      border-radius: 999px;
+      background: #fffdf9;
+      color: #255b9f;
+    }
+
+    #related button:hover {
+      background: #f2eee7;
+    }
+
+    body.is-home #related {
+      text-align: center;
+    }
+
+    body.is-home #related ul {
+      justify-content: center;
+    }
   </style>
 </head>
 
@@ -460,7 +485,7 @@ body.is-home #related ul { justify-content: center; }
       </form>
       <p class="home-note">2026 자율주제탐구 ∣ 전혜인, 안현서, 심지호, 김수빈</p>
     </div>
-   </header>
+  </header>
   <div class="wrap" id="search-status" hidden>
     <small id="status" role="status"></small>
   </div>
@@ -513,27 +538,27 @@ body.is-home #related ul { justify-content: center; }
       audio.onended = () => show(`${label} 재생 완료`);
       audio.play().catch(() => show(`녹음을 재생할 수 없습니다. 파일 확인: audio/${word}/${age}.mp3`));
     }
- function showRelated(matches) {
-  const used = new Set(matches.map(row => row[0]));
-  const pool = [...new Set(words.map(row => row[0]))].filter(w => !used.has(w));
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  const picks = pool.slice(0, 3);
-  const ul = $('#related-list');
-  ul.replaceChildren();
-  for (const word of picks) {
-    const li = document.createElement('li');
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = word;
-    btn.onclick = () => { q.value = word; navigate(word); };
-    li.append(btn);
-    ul.append(li);
-  }
-  $('#related').hidden = !picks.length;
-}
+    function showRelated(matches) {
+      const used = new Set(matches.map(row => row[0]));
+      const pool = [...new Set(words.map(row => row[0]))].filter(w => !used.has(w));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const picks = pool.slice(0, 3);
+      const ul = $('#related-list');
+      ul.replaceChildren();
+      for (const word of picks) {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = word;
+        btn.onclick = () => { q.value = word; navigate(word); };
+        li.append(btn);
+        ul.append(li);
+      }
+      $('#related').hidden = !picks.length;
+    }
     function render(term) {
       document.body.classList.toggle('is-home', !term);
       $('main').hidden = !term;
@@ -600,20 +625,20 @@ body.is-home #related ul { justify-content: center; }
 
     const suggestionIndex = words.map(([word, dialect]) => {
       const labels = [word, dialect];
-      return {word, labels, initialKeys: labels.map(toInitials)};
+      return { word, labels, initialKeys: labels.map(toInitials) };
     });
 
     function updateSuggestions(value = q.value) {
-    if (!$('main').hidden) navigate('');
+      if (!$('main').hidden) navigate('');
       const term = value.trim().normalize('NFC');
       const initialQuery = term.replace(/\s+/g, '').replace(/[ᄀ-ᄒ]/g, toInitials);
       const isInitialQuery = initialQuery.length > 0 &&
         Array.from(initialQuery).every(char => initials.includes(char));
       suggestionList.replaceChildren();
       const candidates = term ? suggestionIndex
-        .filter(({labels, initialKeys}) => labels.some(text => text.normalize('NFC').includes(term)) ||
+        .filter(({ labels, initialKeys }) => labels.some(text => text.normalize('NFC').includes(term)) ||
           (isInitialQuery && initialKeys.some(key => key.includes(initialQuery))))
-        .map(({word}) => word) : [];
+        .map(({ word }) => word) : [];
       for (const word of [...new Set(candidates)].slice(0, 5)) {
         const item = document.createElement('li');
         const button = document.createElement('button');
@@ -630,33 +655,33 @@ body.is-home #related ul { justify-content: center; }
       suggestions.hidden = !suggestionList.children.length;
     }
 
-function navigate(term, push = true) {
-  const current = history.state?.term ?? '';
-  if (push && current !== term) {
-    history.pushState({ term }, '', term ? `?q=${encodeURIComponent(term)}` : location.pathname);
-  }
-  render(term);
-}
+    function navigate(term, push = true) {
+      const current = history.state?.term ?? '';
+      if (push && current !== term) {
+        history.pushState({ term }, '', term ? `?q=${encodeURIComponent(term)}` : location.pathname);
+      }
+      render(term);
+    }
 
-function submitSearch() {
-  suggestions.hidden = true;
-  navigate(q.value.trim());
-}
+    function submitSearch() {
+      suggestions.hidden = true;
+      navigate(q.value.trim());
+    }
 
-window.addEventListener('popstate', event => {
-  const term = event.state?.term ?? new URLSearchParams(location.search).get('q') ?? '';
-  q.value = term;
-  suggestions.hidden = true;
-  render(term);
-});
+    window.addEventListener('popstate', event => {
+      const term = event.state?.term ?? new URLSearchParams(location.search).get('q') ?? '';
+      q.value = term;
+      suggestions.hidden = true;
+      render(term);
+    });
 
-    $('form').onsubmit = event => {event.preventDefault(); submitSearch();};
+    $('form').onsubmit = event => { event.preventDefault(); submitSearch(); };
     // 한글이 완성되기 전에도 조합 중인 글자로 추천 목록을 갱신합니다.
     let composition = null;
     q.addEventListener('compositionstart', () => {
       const start = q.selectionStart ?? q.value.length;
       const end = q.selectionEnd ?? start;
-      composition = {before: q.value.slice(0, start), after: q.value.slice(end)};
+      composition = { before: q.value.slice(0, start), after: q.value.slice(end) };
     });
     q.addEventListener('compositionupdate', event => {
       if (composition) {
@@ -676,11 +701,11 @@ window.addEventListener('popstate', event => {
         suggestions.hidden = true;
       }
     });
-    $('#reset').onclick = () => {q.value = ''; updateSuggestions(); q.focus();};
-const initialTerm = new URLSearchParams(location.search).get('q') || '';
-q.value = initialTerm;
-history.replaceState({ term: initialTerm }, '', location.href);
-render(initialTerm);
+    $('#reset').onclick = () => { q.value = ''; updateSuggestions(); q.focus(); };
+    const initialTerm = new URLSearchParams(location.search).get('q') || '';
+    q.value = initialTerm;
+    history.replaceState({ term: initialTerm }, '', location.href);
+    render(initialTerm);
   </script>
 </body>
 
