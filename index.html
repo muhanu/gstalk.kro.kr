@@ -609,14 +609,19 @@
       list.replaceChildren();
       for (const row of matches) {
         const [word, dialect, example, voices] = row;
-        const title = formatEntryTitle(word, dialect);
+        // 검색 결과는 '사투리 → 예문 : 표준어 → 음성 목록' 순서로 보여 줍니다.
         const audioWord = audioWordOf(word, dialect);
+        const title = audioWord;
+        const translation = dialect && dialect !== word ? (example || word) : (example || '');
         const article = document.createElement('article');
         const heading = document.createElement('h3');
         const name = document.createElement('b');
         name.textContent = title;
         heading.append(name);
         article.append(heading);
+        const exampleLine = document.createElement('p');
+        exampleLine.textContent = `예문 : ${translation}`;
+        article.append(exampleLine);
         const voiceList = document.createElement('div');
         voiceList.className = 'voice-list';
         for (const voice of voicesOf(voices)) {
@@ -630,9 +635,6 @@
           voiceList.append(button);
         }
         article.append(voiceList);
-        const exampleLine = document.createElement('p');
-        exampleLine.textContent = `예문　${example || ''}`;
-        article.append(exampleLine);
         list.append(article);
       }
       if (!matches.length) list.textContent = '일치하는 어휘가 없습니다.';
