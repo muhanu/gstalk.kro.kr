@@ -552,7 +552,7 @@
       show(`${label} 불러오는 중`);
       audio.onplaying = () => show(`${label} 재생 중`);
       audio.onended = () => show(`${label} 재생 완료`);
-      audio.play().catch(() => show(`녹음을 재생할 수 없습니다. 파일 확인: ${path}`));
+      audio.play().catch(() => show(`녹음을 재생할 수 없습니다. 파일 확인: ${decodeURIComponent(path)}`));
     }
     function showRelated(matches) {
       const used = new Set(matches.map(row => `${row[0]}|${row[1]}`));
