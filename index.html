@@ -252,16 +252,6 @@
       color: #565d66
     }
 
-    h3 button {
-      vertical-align: middle;
-      color: #255b9f;
-      margin-left: 12px;
-      width: 36px;
-      height: 36px;
-      background: #eef1f5;
-      border-radius: 50%
-    }
-
     svg {
       vertical-align: middle
     }
@@ -284,39 +274,36 @@
       }
     }
 
-    .age-buttons {
-      display: inline-flex;
-      flex-wrap: wrap;
+    .voice-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
       gap: 6px;
+      margin: 10px 0 2px;
     }
 
-    h3 .age-buttons button {
-      width: auto;
-      height: 28px;
-      min-height: 28px;
-      padding: 0 6px;
-      margin: 0;
-      border-radius: 5px;
-      font-size: 12px;
-      color: #4c5057;
-      background: #efede8;
+    .voice-list button {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 5px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 5px;
+      font-size: 13px;
+      color: #4c5057;
+      background: #efede8;
       white-space: nowrap;
     }
 
-    .age-buttons svg {
-      width: 13px;
-      height: 13px;
-      flex: none;
+    .voice-list button:hover {
+      color: #1c5297;
+      background: #e7e2d9;
     }
 
-    article h3 {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
+    .voice-list svg {
+      width: 15px;
+      height: 15px;
+      flex: none;
     }
 
     main[hidden] {
@@ -508,38 +495,75 @@
   </footer>
   <script>
     //이거 단어 추가하는 곳임
-    // 각 줄의 세 번째 칸에 예문을 입력합니다.
+    // [표준어, 방언, 예문, 음성 목록(선택)] 순서입니다.
+    // 음성 목록 예시: [{ age: 50, region: '함안', file: 'audio/정구지/50_함안.mp3' }, { age: 50, region: '진주' }]
+    // file을 빼면 audio/방언/연령대_지역.mp3, region도 빼면 audio/방언/연령대.mp3를 찾습니다.
+    // 음성 목록을 비워 두면 10대~50대 기본 목록이 세로로 표시됩니다.
     const words = [
       ['쌀', '쌀', ''],
       ['살', '살', ''],
       ['의논', '의논', ''],
       ['밥 먹었니', '밥 뭇나', ''],
       ['뭐 먹었니', '뭐 뭇노', ''],
-      ['사과', '사과', '']
+      ['사과', '사과', ''],
+      ['부추', '정구지', '']
     ];
-    const ages = [10, 20, 30, 40, 50];
+    const defaultAges = [10, 20, 30, 40, 50];
     const $ = selector => document.querySelector(selector);
     const q = $('#q');
     const status = $('#status');
+    const speakerIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 9a4 4 0 0 1 0 6 M19 6a8 8 0 0 1 0 12"/></svg>';
     let player;
 
-    function playWord(word, age) {
+    // 표준어와 방언이 다르면 '방언 - 표준어(표준어)' 형식으로 보여 줍니다.
+    function formatEntryTitle(word, dialect) {
+      return dialect && dialect !== word ? `${dialect} - ${word}(표준어)` : word;
+    }
+
+    // 검색창에 넣을 기준 말(방언이 있으면 방언, 없으면 표준어)
+    function searchKeyOf(word, dialect) {
+      return dialect && dialect !== word ? dialect : word;
+    }
+
+    // 녹음 폴더 이름(방언이 있으면 방언, 없으면 표준어)
+    function audioWordOf(word, dialect) {
+      return dialect || word;
+    }
+
+    function voicesOf(voices) {
+      return Array.isArray(voices) && voices.length
+        ? voices
+        : defaultAges.map(age => ({ age, region: '' }));
+    }
+
+    function playWord(labelWord, voice) {
       if (player) player.pause();
-      const path = `audio/${encodeURIComponent(word)}/${age}.mp3`;
+      const { age, region = '', file } = voice;
+      const path = file || (region
+        ? `audio/${encodeURIComponent(labelWord)}/${age}_${encodeURIComponent(region)}.mp3`
+        : `audio/${encodeURIComponent(labelWord)}/${age}.mp3`);
       const audio = new Audio(path);
       player = audio;
-      const label = `${word} · ${age}대`;
+      const speaker = region ? `${age}대 ${region}` : `${age}대`;
+      const label = `${labelWord} · ${speaker}`;
       const show = message => {
         if (player === audio) status.textContent = message;
       };
       show(`${label} 불러오는 중`);
       audio.onplaying = () => show(`${label} 재생 중`);
       audio.onended = () => show(`${label} 재생 완료`);
-      audio.play().catch(() => show(`녹음을 재생할 수 없습니다. 파일 확인: audio/${word}/${age}.mp3`));
+      audio.play().catch(() => show(`녹음을 재생할 수 없습니다. 파일 확인: ${path}`));
     }
     function showRelated(matches) {
-      const used = new Set(matches.map(row => row[0]));
-      const pool = [...new Set(words.map(row => row[0]))].filter(w => !used.has(w));
+      const used = new Set(matches.map(row => `${row[0]}|${row[1]}`));
+      const seen = new Set();
+      const pool = words.filter(row => {
+        const key = `${row[0]}|${row[1]}`;
+        const title = formatEntryTitle(row[0], row[1]);
+        if (used.has(key) || seen.has(title)) return false;
+        seen.add(title);
+        return true;
+      });
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -547,12 +571,16 @@
       const picks = pool.slice(0, 3);
       const ul = $('#related-list');
       ul.replaceChildren();
-      for (const word of picks) {
+      for (const [word, dialect] of picks) {
         const li = document.createElement('li');
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = word;
-        btn.onclick = () => { q.value = word; navigate(word); };
+        btn.textContent = formatEntryTitle(word, dialect);
+        btn.onclick = () => {
+          const term = searchKeyOf(word, dialect);
+          q.value = term;
+          navigate(term);
+        };
         li.append(btn);
         ul.append(li);
       }
@@ -572,33 +600,35 @@
         showRelated([]);
         return;
       }
-      const matches = words.filter(row => row.slice(0, 2).some(text => text.includes(term)));
+      const termNorm = normalizeText(term);
+      const initialQuery = getInitialQuery(term);
+      const matches = words.filter(row => matchText(row, termNorm, initialQuery));
       $('#title').textContent = `‘${term}’ 검색 결과 · ${matches.length}건`;
       const list = $('#list');
       list.replaceChildren();
-      for (const [word, dialect, example] of matches) {
+      for (const row of matches) {
+        const [word, dialect, example, voices] = row;
+        const title = formatEntryTitle(word, dialect);
+        const audioWord = audioWordOf(word, dialect);
         const article = document.createElement('article');
         const heading = document.createElement('h3');
         const name = document.createElement('b');
-        name.textContent = word;
-        const buttons = document.createElement('div');
-        buttons.className = 'age-buttons';
-        for (const age of ages) {
+        name.textContent = title;
+        heading.append(name);
+        article.append(heading);
+        const voiceList = document.createElement('div');
+        voiceList.className = 'voice-list';
+        for (const voice of voicesOf(voices)) {
           const button = document.createElement('button');
           button.type = 'button';
-          button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 9a4 4 0 0 1 0 6 M19 6a8 8 0 0 1 0 12"/></svg>';
-          button.append(`${age}대`);
-          button.setAttribute('aria-label', `${word} ${age}대 발음 듣기`);
-          button.onclick = () => playWord(word, age);
-          buttons.append(button);
+          button.innerHTML = speakerIcon;
+          const speaker = voice.region ? `${voice.age}대 ${voice.region}` : `${voice.age}대`;
+          button.append(speaker);
+          button.setAttribute('aria-label', `${title} ${speaker} 발음 듣기`);
+          button.onclick = () => playWord(audioWord, voice);
+          voiceList.append(button);
         }
-        heading.append(name, buttons);
-        article.append(heading);
-        if (dialect !== word) {
-          const pronunciation = document.createElement('p');
-          pronunciation.textContent = `방언: ${dialect}`;
-          article.append(pronunciation);
-        }
+        article.append(voiceList);
         const exampleLine = document.createElement('p');
         exampleLine.textContent = `예문　${example || ''}`;
         article.append(exampleLine);
@@ -613,8 +643,10 @@
 
     const initials = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 
+    const normalizeText = text => String(text ?? '').normalize('NFC').trim().toLowerCase();
+
     function toInitials(text) {
-      return text.normalize('NFC').replace(/\s+/g, '').replace(/[가-힣ᄀ-ᄒ]/g, char => {
+      return String(text ?? '').normalize('NFC').replace(/\s+/g, '').replace(/[가-힣ᄀ-ᄒ]/g, char => {
         const code = char.charCodeAt(0);
         return code >= 0xac00
           ? initials[Math.floor((code - 0xac00) / 588)]
@@ -622,29 +654,47 @@
       });
     }
 
-    const suggestionIndex = words.map(([word, dialect]) => {
+    function getInitialQuery(text) {
+      const query = String(text ?? '').normalize('NFC').replace(/\s+/g, '').replace(/[ᄀ-ᄒ]/g, char => toInitials(char));
+      return query && Array.from(query).every(char => initials.includes(char)) ? query : '';
+    }
+
+    function matchText(row, termNorm, initialQuery) {
+      if (!termNorm) return false;
+      const [word, dialect] = row;
+      if ([normalizeText(word), normalizeText(dialect)].some(text => text.includes(termNorm))) return true;
+      return Boolean(initialQuery) && [toInitials(word), toInitials(dialect)].some(key => key.includes(initialQuery));
+    }
+
+    const suggestionIndex = words.map(row => {
+      const [word, dialect] = row;
       const labels = [word, dialect];
-      return { word, labels, initialKeys: labels.map(toInitials) };
+      return {
+        word,
+        dialect,
+        title: formatEntryTitle(word, dialect),
+        labels: labels.map(normalizeText),
+        initialKeys: labels.map(toInitials)
+      };
     });
 
     function updateSuggestions(value = q.value) {
       if (!$('main').hidden) navigate('');
-      const term = value.trim().normalize('NFC');
-      const initialQuery = term.replace(/\s+/g, '').replace(/[ᄀ-ᄒ]/g, toInitials);
-      const isInitialQuery = initialQuery.length > 0 &&
-        Array.from(initialQuery).every(char => initials.includes(char));
+      const termNorm = normalizeText(value);
+      const initialQuery = getInitialQuery(value);
       suggestionList.replaceChildren();
-      const candidates = term ? suggestionIndex
-        .filter(({ labels, initialKeys }) => labels.some(text => text.normalize('NFC').includes(term)) ||
-          (isInitialQuery && initialKeys.some(key => key.includes(initialQuery))))
-        .map(({ word }) => word) : [];
-      for (const word of [...new Set(candidates)].slice(0, 5)) {
+      const candidates = termNorm ? suggestionIndex
+        .filter(({ labels, initialKeys }) => labels.some(text => text.includes(termNorm)) ||
+          (initialQuery && initialKeys.some(key => key.includes(initialQuery))))
+        .filter((entry, index, list) => list.findIndex(item => item.title === entry.title) === index)
+        : [];
+      for (const entry of candidates.slice(0, 5)) {
         const item = document.createElement('li');
         const button = document.createElement('button');
         button.type = 'button';
-        button.textContent = word;
+        button.textContent = entry.title;
         button.onclick = () => {
-          q.value = word;
+          q.value = searchKeyOf(entry.word, entry.dialect);
           submitSearch();
           q.focus();
         };
@@ -700,7 +750,7 @@
         suggestions.hidden = true;
       }
     });
-    const initialTerm = new URLSearchParams(location.search).get('q') || '';
+    const initialTerm = (new URLSearchParams(location.search).get('q') || '').trim();
     q.value = initialTerm;
     history.replaceState({ term: initialTerm }, '', location.href);
     render(initialTerm);
