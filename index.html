@@ -477,7 +477,7 @@
     <small id="status" role="status"></small>
   </div>
   <div class="wrap" id="related" hidden>
-    <small>연관 검색어</small>
+    <small id="related-label">연관 검색어</small>
     <ul id="related-list"></ul>
   </div>
   <main class="wrap" hidden>
@@ -515,9 +515,9 @@
     const speakerIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 9a4 4 0 0 1 0 6 M19 6a8 8 0 0 1 0 12"/></svg>';
     let player;
 
-    // 표준어와 방언이 다르면 '방언 - 표준어(표준어)' 형식으로 보여 줍니다.
+    // 표준어와 방언이 다르면 '방언 - 표준어' 형식으로 보여 줍니다.
     function formatEntryTitle(word, dialect) {
-      return dialect && dialect !== word ? `${dialect} - ${word}(표준어)` : word;
+      return dialect && dialect !== word ? `${dialect} - ${word}` : word;
     }
 
     // 검색창에 넣을 기준 말(방언이 있으면 방언, 없으면 표준어)
@@ -588,6 +588,7 @@
     }
     function render(term) {
       document.body.classList.toggle('is-home', !term);
+      $('#related-label').textContent = term ? '연관 검색어' : '오늘의 사투리';
       $('main').hidden = !term;
       $('footer').hidden = !term;
       $('#search-status').hidden = !term;
