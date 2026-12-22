@@ -306,6 +306,14 @@
       flex: none;
     }
 
+    .region-note {
+      display: block;
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #70757d;
+      line-height: 1.4;
+    }
+
     main[hidden] {
       display: none;
     }
@@ -495,28 +503,29 @@
   </footer>
   <script>
     //이거 단어 추가하는 곳임
-    // [표준어, 방언, 예문, 음성 목록(선택)] 순서입니다.
+    // [표준어, 방언, 예문, 음성 목록(선택), 지역 설명(선택)] 순서입니다.
     // 음성 목록 예시: [{ age: 50, region: '함안', file: 'audio/정구지/50_함안.mp3' }, { age: 50, region: '진주' }]
     // file을 빼면 audio/방언/연령대_지역.mp3, region도 빼면 audio/방언/연령대.mp3를 찾습니다.
     // 음성 목록을 비워 두면 10대~50대 기본 목록이 세로로 표시됩니다.
+    // 지역 설명은 검색 결과 제목 아래에 작은 글씨로 표시됩니다. (예: ['부추', '정구지', '', undefined, '경남·경북·부산·울산 등 영남권 전반'])
     const words = [
-      ['쌀', '쌀', ''],
-      ['살', '살', ''],
-      ['의논', '의논', ''],
-      ['밥 먹었니', '밥 뭇나', ''],
-      ['뭐 먹었니', '뭐 뭇노', ''],
-      ['사과', '사과', ''],
-      ['부추', '정구지', ''],
-      ['부엌', '정지', ''],
-      ['가위', '가새', ''],
-      ['상추', '상치', ''],
-      ['빨리', '퍼뜩', ''],
-      ['제대로', '단디', ''],
-      ['매우', '억수로', ''],
-      ['할아버지', '할배', ''],
-      ['할머니', '할매', ''],
-      ['괜찮아', '괘안타', ''],
-      ['어디 가니', '어데 가노', '']
+      ['쌀', '쌀', '', undefined, '경남·영남권 발음·성조 비교 어휘'],
+      ['살', '살', '', undefined, '경남·영남권 발음·성조 비교 어휘'],
+      ['의논', '의논', '', undefined, '경남·영남권 발음·성조 비교 어휘'],
+      ['밥 먹었니', '밥 뭇나', '', undefined, '경남·부산·울산·경북 등 영남권 전반'],
+      ['뭐 먹었니', '뭐 뭇노', '', undefined, '경남·부산·울산·경북 등 영남권 전반'],
+      ['사과', '사과', '', undefined, '경남·영남권 발음·성조 비교 어휘'],
+      ['부추', '정구지', '', undefined, '경남·경북·부산·울산 등 영남권 전반'],
+      ['부엌', '정지', '', undefined, '경남·부산·울산 등 영남권 전반'],
+      ['가위', '가새', '', undefined, '경남·부산·울산 등 영남권 전반'],
+      ['상추', '상치', '', undefined, '경남·남부 지방 구어 전반'],
+      ['빨리', '퍼뜩', '', undefined, '경남·부산·울산·경북 등 영남권 전반'],
+      ['제대로', '단디', '', undefined, '경남·부산·울산·경북 등 영남권 전반'],
+      ['매우', '억수로', '', undefined, '경남·부산·울산·경북 등 영남권 전반'],
+      ['할아버지', '할배', '', undefined, '경남·부산·울산·경북 등 영남권 전반'],
+      ['할머니', '할매', '', undefined, '경남·부산·울산·경북 등 영남권 전반'],
+      ['괜찮아', '괘안타', '', undefined, '경남·부산·울산·경북 등 영남권 전반'],
+      ['어디 가니', '어데 가노', '', undefined, '경남·부산·울산·경북 등 영남권 전반']
     ];
     const defaultAges = [10, 20, 30, 40, 50];
     const $ = selector => document.querySelector(selector);
@@ -618,8 +627,8 @@
       const list = $('#list');
       list.replaceChildren();
       for (const row of matches) {
-        const [word, dialect, example, voices] = row;
-        // 검색 결과는 '사투리 → 표준어 → 예문 → 음성 목록' 순서로 보여 줍니다.
+        const [word, dialect, example, voices, regionNote] = row;
+        // 검색 결과는 '사투리 → 지역 설명 → 표준어 → 음성 목록 → 예문' 순서로 보여 줍니다.
         const audioWord = audioWordOf(word, dialect);
         const title = audioWord;
         const article = document.createElement('article');
@@ -628,15 +637,16 @@
         name.textContent = title;
         heading.append(name);
         article.append(heading);
+        if (regionNote) {
+          const regionLine = document.createElement('small');
+          regionLine.className = 'region-note';
+          regionLine.textContent = regionNote;
+          article.append(regionLine);
+        }
         if (dialect && dialect !== word) {
           const standardLine = document.createElement('p');
           standardLine.textContent = `표준어 : ${word}`;
           article.append(standardLine);
-        }
-        if (example) {
-          const exampleLine = document.createElement('p');
-          exampleLine.textContent = `예문 : ${example}`;
-          article.append(exampleLine);
         }
         const voiceList = document.createElement('div');
         voiceList.className = 'voice-list';
@@ -651,6 +661,11 @@
           voiceList.append(button);
         }
         article.append(voiceList);
+        if (example) {
+          const exampleLine = document.createElement('p');
+          exampleLine.textContent = `예문 : ${example}`;
+          article.append(exampleLine);
+        }
         list.append(article);
       }
       if (!matches.length) list.textContent = '일치하는 어휘가 없습니다.';
