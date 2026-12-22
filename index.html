@@ -609,19 +609,25 @@
       list.replaceChildren();
       for (const row of matches) {
         const [word, dialect, example, voices] = row;
-        // 검색 결과는 '사투리 → 예문 : 표준어 → 음성 목록' 순서로 보여 줍니다.
+        // 검색 결과는 '사투리 → 표준어 → 예문 → 음성 목록' 순서로 보여 줍니다.
         const audioWord = audioWordOf(word, dialect);
         const title = audioWord;
-        const translation = dialect && dialect !== word ? (example || word) : (example || '');
         const article = document.createElement('article');
         const heading = document.createElement('h3');
         const name = document.createElement('b');
         name.textContent = title;
         heading.append(name);
         article.append(heading);
-        const exampleLine = document.createElement('p');
-        exampleLine.textContent = `예문 : ${translation}`;
-        article.append(exampleLine);
+        if (dialect && dialect !== word) {
+          const standardLine = document.createElement('p');
+          standardLine.textContent = `표준어 : ${word}`;
+          article.append(standardLine);
+        }
+        if (example) {
+          const exampleLine = document.createElement('p');
+          exampleLine.textContent = `예문 : ${example}`;
+          article.append(exampleLine);
+        }
         const voiceList = document.createElement('div');
         voiceList.className = 'voice-list';
         for (const voice of voicesOf(voices)) {
